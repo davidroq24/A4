@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The New Space Race — Global Orbital Launches (2015–2025)</title>
+  <title>Six Launches a Week — How Rockets Became Routine (2015–2025)</title>
+  <meta name="description" content="A data story of global orbital launches from 2015 to 2025: how reusable rockets, SpaceX and satellite constellations turned spaceflight from a rare event into a weekly routine." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   <style>
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
       color: #18181b;
@@ -25,96 +27,427 @@
     }
     .font-editorial { font-family: 'Newsreader', serif; }
     .card {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(24, 24, 27, 0.08);
       box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
     }
-    .filter-btn { transition: all 0.2s ease; cursor: pointer; }
-    .filter-btn.active {
-      background-color: #18181b;
-      color: #ffffff;
-      border-color: #18181b;
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
-    .img-fallback {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
-    }
+    .pullquote { border-left: 4px solid #4338ca; }
+    details summary { cursor: pointer; }
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #4338ca; z-index: 60; }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <div id="progress" aria-hidden="true"></div>
 
   <!-- Masthead -->
-  <header class="border-b border-zinc-900/10 bg-white/75 backdrop-blur-md sticky top-0 z-50">
+  <header class="border-b border-zinc-900/10 bg-white/70 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-zinc-600">
       <span class="font-semibold text-zinc-900">Assignment 4</span>
-      <span>Space Exploration Report</span>
+      <span>Data Storytelling · Space Exploration</span>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-6 py-16 space-y-20">
+  <main class="max-w-5xl mx-auto px-6 py-16 space-y-24">
 
     <!-- Hero -->
-    <section class="max-w-3xl space-y-6">
+    <section class="max-w-3xl space-y-6 border-b border-zinc-900/15 pb-14">
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">Special Report / Aerospace</p>
       <h1 class="font-editorial text-4xl sm:text-6xl font-bold leading-[1.08] tracking-tight text-zinc-950">
-        From Rare Events to Weekly Routine: How Space Travel Transformed in a Decade
+        Six Launches a Week: How Rockets Went from Rare to Routine
       </h1>
       <p class="text-lg sm:text-xl text-zinc-600 leading-relaxed font-light">
-        Ten years ago, an orbital rocket launch was front-page news. Today, rockets leave Earth multiple times a week. A look at launch records from 2015 to 2025 reveals who is driving the surge—and what they are actually sending up.
+        In 2015, an orbital launch somewhere on Earth happened about once every four days. In 2025 it happened more than once a day. Ten years of launch records show who is driving the surge, what they are sending up, and why the story is about far more than rockets.
       </p>
-      <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-zinc-900/10">
+      <dl class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-zinc-900/10">
         <div>
-          <span class="block text-3xl font-bold text-zinc-950">3×</span>
-          <span class="text-sm text-zinc-500">More annual launches since 2015</span>
+          <dd class="block text-3xl font-bold text-zinc-950">3.8×</dd>
+          <dt class="text-sm text-zinc-500">More launch attempts than in 2015 (87 → 329)</dt>
         </div>
         <div>
-          <span class="block text-3xl font-bold text-indigo-700">68%</span>
-          <span class="text-sm text-zinc-500">Commercial &amp; private missions</span>
+          <dd class="block text-3xl font-bold text-indigo-700">19×</dd>
+          <dt class="text-sm text-zinc-500">More satellites and spacecraft reaching orbit (245 → 4,572)</dt>
         </div>
         <div>
-          <span class="block text-3xl font-bold text-zinc-950">265</span>
-          <span class="text-sm text-zinc-500">Orbital launches in 2025</span>
+          <dd class="block text-3xl font-bold text-zinc-950">52%</dd>
+          <dt class="text-sm text-zinc-500">Of 2025 launches flown by one company, SpaceX</dt>
         </div>
+        <div>
+          <dd class="block text-3xl font-bold text-indigo-700">6+</dd>
+          <dt class="text-sm text-zinc-500">Launches per week on average in 2025</dt>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">Chapter 1 · The Launch Surge</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          A Flat Line That Suddenly Bent Upward
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          From 2015 to 2019, the world launched between <strong>85 and 114 rockets a year</strong>. That was roughly the pace of the 1990s, and not much above the Cold War peak of 139 launches in 1967.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          Then the curve bent. In December 2015, SpaceX landed an orbital booster upright for the first time, and within a few years that landing had become routine. Reusing the most expensive part of a rocket lowered the cost of each flight. Launches climbed every year from 2021 onward, reaching <strong>329 attempts in 2025</strong>, a record that is more than double the entire Space Race peak.
+        </p>
+        <p class="pullquote pl-4 text-sm italic text-zinc-600">
+          2015 averaged one launch every 4.2 days. 2025 averaged one every 27 hours.
+        </p>
+      </div>
+      <figure class="lg:col-span-7 card rounded-2xl p-6 sm:p-8">
+        <figcaption class="mb-5">
+          <h3 class="text-sm font-bold text-zinc-900">Global Orbital Launch Attempts per Year</h3>
+          <p class="text-xs text-zinc-500 mt-0.5">Successful and failed attempts, 2015–2025. Hover for failures.</p>
+        </figcaption>
+        <div class="relative h-72 sm:h-80">
+          <canvas id="launchesChart" role="img" aria-label="Line chart of global orbital launch attempts per year: 87 in 2015, flat near 100 until 2019, then rising to 329 in 2025."></canvas>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+      <figure class="lg:col-span-7 order-2 lg:order-1 card rounded-2xl p-6 sm:p-8">
+        <figcaption class="mb-5">
+          <h3 class="text-sm font-bold text-zinc-900">Satellites and Spacecraft Reaching Orbit per Year</h3>
+          <p class="text-xs text-zinc-500 mt-0.5">Payloads carried by launches that reached Earth orbit or beyond, 2015–2025</p>
+        </figcaption>
+        <div class="relative h-72 sm:h-80">
+          <canvas id="payloadsChart" role="img" aria-label="Bar chart of satellites and spacecraft delivered to orbit per year: 245 in 2015, rising to 4,572 in 2025."></canvas>
+        </div>
+      </figure>
+      <div class="lg:col-span-5 order-1 lg:order-2 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Chapter 2 · The Hidden Number</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          Launches Tripled. Satellites Grew Nineteen-Fold.
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          Counting rockets understates the change. A single launch can now carry dozens of small satellites, so the number of objects reaching orbit grew <strong>five times faster than the number of launches</strong>.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          In 2025 alone, <strong>4,572 payloads</strong> reached orbit. That is more than were launched in the first 28 years of the space age combined (4,493 between 1957 and 1984). The jump from 2019 to 2020, when payloads more than doubled, is the moment mass-produced satellite constellations arrived.
+        </p>
       </div>
     </section>
 
-    <!-- Hero Image -->
-    <figure class="card rounded-2xl overflow-hidden">
-      <div class="w-full aspect-[16/9] img-fallback relative overflow-hidden">
-        <img
-          src="https://images-assets.nasa.gov/image/KSC-20221116-PH-KLS01_0064/KSC-20221116-PH-KLS01_0064~orig.jpg"
-          alt="Nighttime orbital rocket launch illuminating Kennedy Space Center"
-          class="w-full h-full object-cover"
-          onerror="this.style.display='none';"
-        />
-      </div>
-      <figcaption class="px-5 py-3 text-xs text-zinc-500 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 border-t border-zinc-900/10">
-        <span>Artemis I lifting off from Launch Complex 39B at Kennedy Space Center during a night launch.</span>
-        <span class="font-medium text-zinc-600 shrink-0">Photo: NASA</span>
-      </figcaption>
-    </figure>
-
-    <!-- Chapter 1 -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
+    <!-- Chapter 3 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
       <div class="lg:col-span-5 space-y-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">The Launch Surge</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Chapter 3 · Who Owns the Sky?</span>
         <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
-          An Unprecedented Climb in Launch Cadence
+          A Two-Horse Race, and a Fading Veteran
         </h2>
         <p class="text-zinc-700 leading-relaxed">
-          Between 2015 and 2019, global orbital launches hovered steadily around <strong>85 to 114 per year</strong>—a pace that had barely changed since the end of the Cold War.
+          In 2015, Russia was the world’s busiest launching nation with 26 flights, ahead of the United States (20) and China (19). By 2025, Russia flew 17, while the <strong>United States flew 181 and China 92</strong>.
         </p>
         <p class="text-zinc-600 leading-relaxed text-sm">
-          Starting in 2020, reusable booster technology drastically lowered the cost and turnaround time between flights. By 2025, humanity crossed the threshold of more than <strong>260 orbital launches in a single year</strong>, averaging roughly five launches every week.
+          Together the two countries account for roughly 83% of 2025 launches in this dataset. Everyone else, from Europe and India to Japan and a growing list of newcomers, has grown only modestly. The surge is not a global wave. It is concentrated in two places, and in the United States it is concentrated in a very small number of companies.
         </p>
+      </div>
+      <figure class="lg:col-span-7 card rounded-2xl p-6 sm:p-8">
+        <figcaption class="mb-5">
+          <h3 class="text-sm font-bold text-zinc-900">Launch Attempts by Launching Country</h3>
+          <p class="text-xs text-zinc-500 mt-0.5">Stacked annual totals, 2015–2025</p>
+        </figcaption>
+        <div class="relative h-72 sm:h-80">
+          <canvas id="countryChart" role="img" aria-label="Stacked bar chart of annual launch attempts by country: Russia leads in 2015, while the United States and China dominate by 2025."></canvas>
+        </div>
+      </figure>
+    </section>
 
-        <!-- Interactive Stats Readout -->
-        <div class="mt-4 p-4 rounded-xl bg-white/85 border border-zinc-900/10 space-y-2">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Interactive Readout</p>
-          <div class="flex items-baseline justify-between">
-            <span id="statYear" class="text-sm font-semibold text-zinc-700">Selected Range: 2015–2025</span>
-            <span id="statValue" class="text-2xl font-bold text-indigo-700">265</span>
-          </div>
-          <p id="statDetail" class="text-xs text-zinc-600">
-            Growth in view: +208.1% (from 86 in 2015 to 265 in 2025).
-          </p>
+    <!-- Chapter 4 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+      <figure class="lg:col-span-7 order-2 lg:order-1 card rounded-2xl p-6 sm:p-8">
+        <figcaption class="mb-5">
+          <h3 class="text-sm font-bold text-zinc-900">SpaceX vs. the Rest of the World</h3>
+          <p class="text-xs text-zinc-500 mt-0.5">Orbital launch attempts per year, 2020–2025</p>
+        </figcaption>
+        <div class="relative h-72 sm:h-80">
+          <canvas id="spacexChart" role="img" aria-label="Stacked bar chart comparing SpaceX launches with all other launches from 2020 to 2025. SpaceX grows from 25 to 170 while the rest grow from 89 to 159."></canvas>
+        </div>
+      </figure>
+      <div class="lg:col-span-5 order-1 lg:order-2 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">Chapter 4 · The Engine</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          One Company, More Launches Than the Rest of the World
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          In 2020 SpaceX flew 25 of the year’s 114 launches, about one in five. In 2025 it flew <strong>170 of 329, or 52%</strong>, more than every other operator on Earth combined.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          The reason is partly its own customer base. Roughly seven in ten SpaceX launches carry its Starlink internet satellites, so the company is also its own best client. Reuse and demand reinforce each other: cheap flights make a constellation affordable, and a constellation keeps the rockets flying. The rest of the world did not shrink. It grew too, but far more slowly.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-700">Chapter 5 · The Payload</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          Less Apollo, More Infrastructure
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          When people picture spaceflight, they imagine astronauts and Mars rovers. The 2025 data tells a different story: <strong>87% of the satellites launched belonged to commercial owners</strong>, and 87% of launches were flown by commercial providers.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          Civil and defence satellites made up only about 10%. Agencies such as NASA, ESA and JAXA still lead the most ambitious science missions, but they increasingly act as customers, buying rides and cargo capacity rather than building every rocket themselves. Space has quietly become critical infrastructure for connectivity, navigation and Earth observation.
+        </p>
+      </div>
+      <figure class="lg:col-span-7 card rounded-2xl p-6 sm:p-8">
+        <figcaption class="mb-5">
+          <h3 class="text-sm font-bold text-zinc-900">Who Owned the Satellites Launched in 2025?</h3>
+          <p class="text-xs text-zinc-500 mt-0.5">Share of spacecraft launched, by owner type</p>
+        </figcaption>
+        <div class="relative h-72 sm:h-80 flex items-center justify-center">
+          <canvas id="ownerChart" role="img" aria-label="Doughnut chart: 87 percent of satellites launched in 2025 were commercial, 10 percent civil or defence, 3 percent other."></canvas>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="border-t-2 border-zinc-900 pt-10 space-y-5 reveal">
+      <h2 class="font-editorial text-3xl font-bold text-zinc-950">What the Next Decade Holds</h2>
+      <p class="text-zinc-700 leading-relaxed max-w-3xl">
+        Reaching orbit has also become more reliable. In 2015, 5 of 87 attempts failed (about 6%); in 2025, 11 of 329 did (about 3%), even while the number of flights nearly quadrupled. Routine, it turns out, brings reliability.
+      </p>
+      <p class="text-zinc-700 leading-relaxed max-w-3xl">
+        The growth may not be a straight line forever. As of 15 November 2026, the year had logged 269 attempts, and SpaceX has said it expects its Falcon 9 flight rate to peak around 2025–2026 before shifting more missions to its larger Starship rocket. The central question is changing from <em>how do we reach orbit?</em> to <em>how do we share, and sustain, an orbit that is getting crowded?</em>
+      </p>
+
+      <details class="card rounded-xl p-5 max-w-3xl">
+        <summary class="text-sm font-semibold text-zinc-900">View the data behind the charts</summary>
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200">
+              <tr><th class="py-2 pr-4">Year</th><th class="py-2 pr-4">Attempts</th><th class="py-2 pr-4">Successes</th><th class="py-2 pr-4">Failures</th><th class="py-2">Payloads to orbit</th></tr>
+            </thead>
+            <tbody id="dataTable" class="text-zinc-700"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- Methodology & sources -->
+    <footer class="border-t border-zinc-900/15 pt-8 space-y-4 text-xs text-zinc-500 leading-relaxed">
+      <h3 class="text-sm font-bold text-zinc-900">Methodology &amp; Sources</h3>
+      <p>
+        <strong>Launches, successes, failures, payloads and country totals (2015–2025)</strong> come from Jonathan McDowell’s General Catalog of Artificial Space Objects (GCAT, CC BY 4.0), as packaged by <a class="underline hover:text-indigo-700" href="https://datahub.io/core/orbital-launches" target="_blank" rel="noopener">DataHub’s orbital-launches dataset</a> (data update of 19 November 2026). A launch “attempt” includes failures. Different trackers count slightly differently: for 2025, GCAT lists 329 attempts, BryceTech 325, and SpaceNews 324. The directional story is the same in all of them. 2026 is a partial year and is excluded from the charts.
+      </p>
+      <p>
+        <strong>Country attribution</strong> follows GCAT, so Rocket Lab’s Electron launches from New Zealand are counted under New Zealand, and “Rest of world” combines all other countries. Other sources that credit Rocket Lab to the United States report a US-plus-China share of 88% instead of the 83% shown here.
+      </p>
+      <p>
+        <strong>SpaceX counts</strong> for 2020–2024 are Falcon 9 and Falcon Heavy orbital launches (<a class="underline hover:text-indigo-700" href="https://www.space.com/space-exploration/private-spaceflight/spacex-shatters-its-rocket-launch-record-yet-again-167-orbital-flights-in-2025" target="_blank" rel="noopener">Space.com</a>); 2025 is 170 attempts (165 Falcon 9 plus 5 Starship) from GCAT, via the <a class="underline hover:text-indigo-700" href="https://datahub.io/blog/spacex-launches" target="_blank" rel="noopener">DataHub analysis</a>. “Rest of world” is the GCAT total minus SpaceX, so early Starship test flights may be slightly over-counted in that group. The Starlink share (about seven in ten SpaceX launches) is from the same analysis.
+      </p>
+      <p>
+        <strong>Ownership shares</strong> (87% commercial, 10% civil and defence) are from <a class="underline hover:text-indigo-700" href="https://payloadspace.com/2025-orbital-launch-attempts-by-country/" target="_blank" rel="noopener">Payload</a> and the <a class="underline hover:text-indigo-700" href="https://www.brycetech.com/reports/report-documents/global-orbital-activity-2025/BryceTech_Orbital_Launches_2025.pdf" target="_blank" rel="noopener">BryceTech 2025 Orbital Launches Year in Review</a>; the remaining 3% is calculated as the difference and labelled “Other”. BryceTech also reports that 87% of 2025 launches were flown by commercial providers. The 2020 and 2025 launch totals and the 88% figure are also reported by <a class="underline hover:text-indigo-700" href="https://aiaa.org/2026/01/05/spacex-and-china-power-record-breaking-year-for-orbital-launches/" target="_blank" rel="noopener">SpaceNews via AIAA</a>.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-zinc-500">
+        <span>Built with Chart.js and Tailwind CSS · December 2026</span>
+        <span>David Roque Penton — George Brown College</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // ---------- Data (GCAT via DataHub, complete years only) ----------
+    const YEARS     = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+    const ATTEMPTS  = [87, 85, 90, 114, 102, 114, 146, 186, 221, 262, 329];
+    const SUCCESSES = [82, 83, 84, 112, 97, 104, 135, 179, 211, 256, 318];
+    const FAILURES  = [5, 2, 6, 2, 5, 10, 11, 7, 10, 6, 11];
+    const PAYLOADS  = [245, 225, 451, 580, 539, 1271, 1832, 2512, 2932, 2874, 4572];
+    const US = [20, 22, 29, 31, 21, 37, 45, 78, 107, 144, 181];
+    const CN = [19, 22, 18, 39, 34, 39, 56, 64, 67, 68, 92];
+    const RU = [26, 17, 19, 17, 22, 12, 16, 21, 19, 17, 17];
+    const REST = ATTEMPTS.map((t, i) => t - US[i] - CN[i] - RU[i]);
+    // SpaceX: Falcon launches 2020-2024, GCAT attempts for 2025 (165 Falcon 9 + 5 Starship)
+    const SPX_YEARS = [2020, 2021, 2022, 2023, 2024, 2025];
+    const SPX = [25, 31, 61, 96, 134, 170];
+    const SPX_TOTAL = ATTEMPTS.slice(5);
+    const SPX_OTHERS = SPX_TOTAL.map((t, i) => t - SPX[i]);
+
+    // ---------- Chart defaults ----------
+    Chart.defaults.color = '#52525b';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    const tooltipBase = { backgroundColor: '#18181b', padding: 12 };
+    const gridColor = 'rgba(24, 24, 27, 0.08)';
+
+    // 1. Launches per year
+    new Chart(document.getElementById('launchesChart'), {
+      type: 'line',
+      data: {
+        labels: YEARS,
+        datasets: [{
+          label: 'Orbital launch attempts',
+          data: ATTEMPTS,
+          borderColor: '#4338ca',
+          backgroundColor: 'rgba(67, 56, 202, 0.12)',
+          borderWidth: 3,
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#4338ca',
+          pointBorderWidth: 2,
+          pointRadius: YEARS.map((y) => (y === 2015 || y === 2025 ? 7 : 4)),
+          pointHoverRadius: 8,
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...tooltipBase,
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.y} launch attempts`,
+              afterLabel: (ctx) => ` ${FAILURES[ctx.dataIndex]} failed`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, grid: { color: gridColor }, title: { display: true, text: 'Attempts' } }
+        }
+      }
+    });
+
+    // 2. Payloads per year
+    new Chart(document.getElementById('payloadsChart'), {
+      type: 'bar',
+      data: {
+        labels: YEARS,
+        datasets: [{
+          label: 'Payloads to orbit',
+          data: PAYLOADS,
+          backgroundColor: YEARS.map((y) => (y === 2025 ? '#d97706' : 'rgba(217, 119, 6, 0.45)')),
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { ...tooltipBase, callbacks: { label: (ctx) => ` ${ctx.parsed.y.toLocaleString('en-US')} satellites and spacecraft` } }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, grid: { color: gridColor }, ticks: { callback: (v) => v.toLocaleString('en-US') } }
+        }
+      }
+    });
+
+    // 3. Launches by country
+    new Chart(document.getElementById('countryChart'), {
+      type: 'bar',
+      data: {
+        labels: YEARS,
+        datasets: [
+          { label: 'United States', data: US, backgroundColor: '#4338ca' },
+          { label: 'China', data: CN, backgroundColor: '#e11d48' },
+          { label: 'Russia', data: RU, backgroundColor: '#0d9488' },
+          { label: 'Rest of world', data: REST, backgroundColor: '#cbd5e1' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'circle' } },
+          tooltip: { ...tooltipBase, callbacks: { footer: (items) => 'Total: ' + items.reduce((s, i) => s + i.parsed.y, 0) } }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, grid: { color: gridColor }, title: { display: true, text: 'Attempts' } }
+        }
+      }
+    });
+
+    // 4. SpaceX vs rest
+    new Chart(document.getElementById('spacexChart'), {
+      type: 'bar',
+      data: {
+        labels: SPX_YEARS,
+        datasets: [
+          { label: 'SpaceX', data: SPX, backgroundColor: '#e11d48', borderRadius: 4 },
+          { label: 'All other operators', data: SPX_OTHERS, backgroundColor: '#cbd5e1', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'circle' } },
+          tooltip: {
+            ...tooltipBase,
+            callbacks: {
+              footer: (items) => {
+                const i = items[0].dataIndex;
+                return `SpaceX share: ${Math.round((SPX[i] / SPX_TOTAL[i]) * 100)}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, grid: { color: gridColor }, title: { display: true, text: 'Attempts' } }
+        }
+      }
+    });
+
+    // 5. Satellite ownership 2025
+    new Chart(document.getElementById('ownerChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Commercial', 'Civil & defence', 'Other (calculated)'],
+        datasets: [{
+          data: [87, 10, 3],
+          backgroundColor: ['#4338ca', '#0d9488', '#a1a1aa'],
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '60%',
+        plugins: {
+          legend: { position: 'bottom', labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', color: '#3f3f46' } },
+          tooltip: { ...tooltipBase, callbacks: { label: (ctx) => ` ${ctx.parsed}% of satellites launched` } }
+        }
+      }
+    });
+
+    // ---------- Data table ----------
+    document.getElementById('dataTable').innerHTML = YEARS.map((y, i) =>
+      `<tr class="border-b border-zinc-100"><td class="py-1.5 pr-4 font-medium">${y}</td><td class="py-1.5 pr-4">${ATTEMPTS[i]}</td><td class="py-1.5 pr-4">${SUCCESSES[i]}</td><td class="py-1.5 pr-4">${FAILURES[i]}</td><td class="py-1.5">${PAYLOADS[i].toLocaleString('en-US')}</td></tr>`
+    ).join('');
+
+    // ---------- Scroll reveal + reading progress ----------
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    const bar = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      bar.style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
