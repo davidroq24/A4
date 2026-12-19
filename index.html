@@ -32,6 +32,14 @@
       border: 1px solid rgba(24, 24, 27, 0.08);
       box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
     }
+    .filter-btn {
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active {
+      background-color: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -67,3 +75,111 @@
         <div>
           <span class="block text-3xl font-bold text-zinc-950">260+</span>
           <span class="text-sm text-zinc-500">Estimated launches in 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Multimedia Asset -->
+    <figure class="card rounded-2xl overflow-hidden">
+      <img
+        src="https://images-assets.nasa.gov/image/KSC-20221116-PH-KLS01_0064/KSC-20221116-PH-KLS01_0064~large.jpg"
+        alt="Nighttime orbital rocket launch illuminating the sky at Kennedy Space Center"
+        class="w-full aspect-[16/9] object-cover bg-zinc-900"
+        loading="lazy"
+      />
+      <figcaption class="px-5 py-3 text-xs text-zinc-500 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 border-t border-zinc-900/10">
+        <span>Artemis I lifting off from Launch Complex 39B at Kennedy Space Center during a night launch.</span>
+        <span class="font-medium text-zinc-600 shrink-0">Photo: NASA / Public Domain</span>
+      </figcaption>
+    </figure>
+
+    <!-- Chapter 1 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">The Launch Surge</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          An Unprecedented Climb in Launch Cadence
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          Between 2015 and 2019, global orbital launches hovered steadily around <strong>85 to 114 per year</strong>—a pace that had barely changed since the end of the Cold War.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          Starting in 2020, reusable booster technology drastically lowered the cost and turnaround time between flights. By 2025, humanity crossed the threshold of more than <strong>260 orbital launches in a single year</strong>, averaging roughly five launches every week.
+        </p>
+        <div class="pt-2 text-xs text-zinc-500">
+          Use the timeframe buttons above the chart to zoom in on the post-2020 acceleration.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-sm font-bold text-zinc-900">Global Orbital Launches per Year</h3>
+            <p class="text-xs text-zinc-500 mt-0.5">Annual orbital launch attempts worldwide</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateLaunchRange('all', this)" class="filter-btn active text-xs px-3 py-1.5 rounded-full border border-zinc-300 font-medium">2015–2025</button>
+            <button onclick="updateLaunchRange('recent', this)" class="filter-btn text-xs px-3 py-1.5 rounded-full border border-zinc-300 text-zinc-600 font-medium">2020–2025</button>
+          </div>
+        </div>
+        <div class="relative h-72 sm:h-80">
+          <canvas id="launchesChart"></canvas>
+        </div>
+        <p id="launchInsight" class="mt-4 text-xs text-zinc-500 border-t border-zinc-900/10 pt-3">
+          Hover over any year to see total launches and year-over-year change.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 order-2 lg:order-1 card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-sm font-bold text-zinc-900">What Are We Actually Launching?</h3>
+            <p class="text-xs text-zinc-500 mt-0.5">Share of missions by primary purpose (2025)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="togglePurposeMode('pct', this)" class="filter-btn active text-xs px-3 py-1.5 rounded-full border border-zinc-300 font-medium">Share (%)</button>
+            <button onclick="togglePurposeMode('count', this)" class="filter-btn text-xs px-3 py-1.5 rounded-full border border-zinc-300 text-zinc-600 font-medium">Est. Missions</button>
+          </div>
+        </div>
+        <div class="relative h-72 sm:h-80 flex items-center justify-center">
+          <canvas id="purposeChart"></canvas>
+        </div>
+        <p class="mt-4 text-xs text-zinc-500 border-t border-zinc-900/10 pt-3">
+          Tip: Click any category in the legend to hide or isolate it.
+        </p>
+      </div>
+      <div class="lg:col-span-5 order-1 lg:order-2 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Mission Profile</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          Less Apollo, More Internet Infrastructure
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          When people picture space travel, they imagine astronauts walking on the Moon or rovers crossing Mars. In reality, <strong>nearly two-thirds of modern launches</strong> exist to place communications and broadband satellites into low Earth orbit.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          Earth observation, weather tracking, and defense payloads account for another large share, while human spaceflight and deep-space exploration represent a small—yet symbolically crucial—fraction of total launches.
+        </p>
+      </div>
+    </section>
+
+    <!-- Secondary Multimedia Asset -->
+    <figure class="card rounded-2xl overflow-hidden">
+      <img
+        src="https://images-assets.nasa.gov/image/iss067e197542/iss067e197542~large.jpg"
+        alt="Earth's horizon viewed from low Earth orbit aboard the International Space Station"
+        class="w-full aspect-[21/9] object-cover bg-zinc-900"
+        loading="lazy"
+      />
+      <figcaption class="px-5 py-3 text-xs text-zinc-500 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 border-t border-zinc-900/10">
+        <span>Low Earth orbit, as seen from the International Space Station, is now home to thousands of active commercial satellites.</span>
+        <span class="font-medium text-zinc-600 shrink-0">Photo: NASA / ISS Crew</span>
+      </figcaption>
+    </figure>
+
+    <!-- Chapter 3 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-70
