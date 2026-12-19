@@ -36,6 +36,9 @@
       color: #ffffff;
       border-color: #18181b;
     }
+    .img-fallback {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -75,19 +78,43 @@
       </div>
     </section>
 
-    <!-- Hero Multimedia Asset -->
+    <!-- Hero Image -->
     <figure class="card rounded-2xl overflow-hidden">
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Artemis_I_Launch_%28NHQ202211160004%29.jpg/1280px-Artemis_I_Launch_%28NHQ202211160004%29.jpg"
-        alt="Nighttime orbital rocket launch illuminating Kennedy Space Center"
-        class="w-full aspect-[16/9] object-cover bg-zinc-900"
-        onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/STS120LaunchHiRes-edit1.jpg/1280px-STS120LaunchHiRes-edit1.jpg';"
-      />
+      <div class="w-full aspect-[16/9] img-fallback relative overflow-hidden">
+        <img
+          src="https://images-assets.nasa.gov/image/KSC-20221116-PH-KLS01_0064/KSC-20221116-PH-KLS01_0064~orig.jpg"
+          alt="Nighttime orbital rocket launch illuminating Kennedy Space Center"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none';"
+        />
+      </div>
       <figcaption class="px-5 py-3 text-xs text-zinc-500 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 border-t border-zinc-900/10">
         <span>Artemis I lifting off from Launch Complex 39B at Kennedy Space Center during a night launch.</span>
-        <span class="font-medium text-zinc-600 shrink-0">Photo: NASA / Wikimedia Commons</span>
+        <span class="font-medium text-zinc-600 shrink-0">Photo: NASA</span>
       </figcaption>
     </figure>
 
     <!-- Chapter 1 -->
-    <section class="grid grid-cols-1 lg
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">The Launch Surge</span>
+        <h2 class="font-editorial text-3xl font-bold text-zinc-950 leading-tight">
+          An Unprecedented Climb in Launch Cadence
+        </h2>
+        <p class="text-zinc-700 leading-relaxed">
+          Between 2015 and 2019, global orbital launches hovered steadily around <strong>85 to 114 per year</strong>—a pace that had barely changed since the end of the Cold War.
+        </p>
+        <p class="text-zinc-600 leading-relaxed text-sm">
+          Starting in 2020, reusable booster technology drastically lowered the cost and turnaround time between flights. By 2025, humanity crossed the threshold of more than <strong>260 orbital launches in a single year</strong>, averaging roughly five launches every week.
+        </p>
+
+        <!-- Interactive Stats Readout -->
+        <div class="mt-4 p-4 rounded-xl bg-white/85 border border-zinc-900/10 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Interactive Readout</p>
+          <div class="flex items-baseline justify-between">
+            <span id="statYear" class="text-sm font-semibold text-zinc-700">Selected Range: 2015–2025</span>
+            <span id="statValue" class="text-2xl font-bold text-indigo-700">265</span>
+          </div>
+          <p id="statDetail" class="text-xs text-zinc-600">
+            Growth in view: +208.1% (from 86 in 2015 to 265 in 2025).
+          </p>
